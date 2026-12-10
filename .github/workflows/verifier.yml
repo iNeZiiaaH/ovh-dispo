@@ -1,0 +1,26 @@
+name: Disponibilité VPS OVH
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: verifier
+
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 ovh-dispo.py
+        env:
+          NTFY_SUJET: ${{ secrets.NTFY_SUJET }}
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add etat.json
+          git diff --cached --quiet || { git commit -m "État des disponibilités" && git push; }
