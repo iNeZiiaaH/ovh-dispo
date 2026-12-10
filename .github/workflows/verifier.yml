@@ -22,7 +22,8 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - if: inputs.test
-        run: curl -fsS -H "Title: VPS OVH disponible" -H "Tags: rocket" -d "Test depuis GitHub" "https://ntfy.sh/$NTFY_SUJET"
+        run: |
+          curl -fsS -H "Title: VPS OVH disponible" -H "Tags: rocket" -d "Test depuis GitHub" "https://ntfy.sh/$NTFY_SUJET"
         env:
           NTFY_SUJET: ${{ secrets.NTFY_SUJET }}
       - run: python3 ovh-dispo.py
