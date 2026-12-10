@@ -9,6 +9,7 @@ from pathlib import Path
 OFFRES = {
     "vps-2027-model2": "VPS-2",
     "vps-2027-model3": "VPS-3",
+    "vps-2027-model4": "VPS-4",
 }
 PREFIXE_DATACENTERS = "eu-"
 NTFY = "https://ntfy.sh/" + os.environ.get("NTFY_SUJET", "vps-ovh-523ee8bfa5ed3349")
