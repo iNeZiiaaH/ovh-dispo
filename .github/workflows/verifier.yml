@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: "*/10 * * * *"
   workflow_dispatch:
+    inputs:
+      test:
+        description: Envoyer une notification de test
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -16,6 +21,10 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v5
+      - if: inputs.test
+        run: curl -fsS -H "Title: VPS OVH disponible" -H "Tags: rocket" -d "Test depuis GitHub" "https://ntfy.sh/$NTFY_SUJET"
+        env:
+          NTFY_SUJET: ${{ secrets.NTFY_SUJET }}
       - run: python3 ovh-dispo.py
         env:
           NTFY_SUJET: ${{ secrets.NTFY_SUJET }}
